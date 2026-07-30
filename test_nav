@@ -1,0 +1,164 @@
+
+
+<body style="margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; background-color: #fcfdfd; color: #2c3e50;">
+
+    <nav class="site-nav" style="display:flex; align-items:center; gap:12px; padding: 15px 20px; background:#ffffff; position:sticky; top:0; z-index:10003; border-bottom:1px solid #e8f0ec; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+        <button class="hamburger" id="menuBtn" type="button" aria-label="Toggle menu" onclick="toggleMenu()">
+    ☰
+</button>
+
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <img src="logo.jpeg" alt="Poultry Market Link Logo" style="height: 42px; width: auto;">
+            <a href="index.php" style="font-size: 22px; font-weight: 700; color: #0b5133; letter-spacing: -0.5px; text-decoration: none;">Poultry Market Link</a>
+        </div>
+    </nav>
+
+    <style>
+    .lang-link {
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        padding: 4px 8px;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+    }
+    .lang-active {
+        background-color: #0b5133;
+        color: #ffffff;
+    }
+    .lang-inactive {
+        background-color: #f1f6f3;
+        color: #555555;
+    }
+    .menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 250px;
+        display: flex;
+        flex-direction: column;
+        background-color: #0b5133;
+        color: white;
+        padding-top: 20px;
+        overflow-y: auto;
+        z-index: 10002;
+        box-shadow: 4px 0 20px rgba(0,0,0,0.12);
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+    .menu.open {
+        transform: translateX(0);
+    }
+    .menu a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: white !important;
+        font-size: 18px;
+        font-weight: 500;
+        padding: 12px 18px;
+        border-radius: 8px;
+        transition: background-color 0.2s ease;
+    }
+    .menu a:hover {
+        background-color: rgba(255,255,255,0.08);
+    }
+    .menu a + a {
+        margin-top: 8px;
+    }
+    .menu .menu-logo {
+        display: flex;
+        align-items: center;
+        padding: 10px 18px;
+    }
+    .menu .menu-logo img {
+        width: 80px;
+        height: 80px;
+        border-radius: 12px;
+        object-fit: cover;
+    }
+    .menu .menu-logo span {
+        font-weight: bold;
+        font-size: 13px;
+        margin-left: 10px;
+    }
+    .menu-divider {
+        border-bottom: 1px solid rgba(255,255,255,0.3);
+        margin: 30px 0;
+    }
+    .main-content {
+        transition: margin-left 0.3s ease;
+        margin-left: 0;
+    }
+    .main-content.shifted {
+        margin-left: 250px;
+    }
+    </style>
+
+    <div class="menu" id="sidebarMenu">
+        <div class="menu-logo">
+            <img src="logo.jpeg" alt="Logo">
+            <span>POULTRY MARKET LINK</span>
+        </div>
+        <div class="menu-divider"></div>
+        <a href="index.php">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
+                <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            </svg>
+            <span>Home</span>
+        </a>
+        <a href="products.php">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 11-1 9"/>
+                <path d="m19 11-4-7"/>
+                <path d="M2 11h20"/>
+                <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/>
+                <path d="M4.5 15.5h15"/>
+                <path d="m5 11 4-7"/>
+                <path d="m9 11 1 9"/>
+            </svg>
+            <span>Products</span>
+        </a>
+        <a href="cart.php">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="8" cy="21" r="1"/>
+                <circle cx="19" cy="21" r="1"/>
+                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+            </svg>
+            <span>Cart (<?php echo isset($_SESSION['cart']) ? count($_SESSION['cart']) : 0; ?>)</span>
+        </a>
+        <a href="about.php">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 16v-4"/>
+                <path d="M12 8h.01"/>
+            </svg>
+            <span>About</span>
+        </a>
+        <a href="contact.php">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>
+            </svg>
+            <span>Contact</span>
+        </a>
+    </div>
+
+    
+
+<script>
+function toggleMenu() {
+    const menu = document.getElementById("sidebarMenu");
+    const content = document.querySelector(".main-content");
+
+    menu.classList.toggle("open");
+
+    if(content){
+        content.classList.toggle("shifted");
+    }
+}
+</script>
+</body>
